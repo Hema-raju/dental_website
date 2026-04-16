@@ -1,3 +1,4 @@
+
 // 🌐 LANGUAGE TOGGLE
 let lang = localStorage.getItem("lang") || "en";
 
@@ -227,7 +228,7 @@ function showAppointments() {
     box.innerHTML += `
       <div class="item">
         👤 ${item.name} <br>
-        📅 ${item.date} ⏰ ${item.time} <br>
+       
         📌 Status: <span style="color:${statusColor}">${item.status}</span><br>
         🕒 Booked: ${item.created}<br>
 
@@ -271,6 +272,7 @@ function approve(i) {
 }
 
 showAppointments();
+
 function loadStats() {
   let data = JSON.parse(localStorage.getItem("appointments")) || [];
 
@@ -312,7 +314,7 @@ function renderFiltered(list) {
     box.innerHTML += `
       <div class="item">
         👤 ${item.name}<br>
-        📅 ${item.date} ⏰ ${item.time}<br>
+      
         📌 ${item.status}
       </div>
     `;
@@ -348,4 +350,212 @@ function showPopup(msg) {
   setTimeout(() => {
     p.style.display = "none";
   }, 3000);
+}
+function showCall() {
+  document.getElementById("callBox").innerHTML =
+    "📞 Call us at: +91 98765 43210 (Available 9 AM - 6 PM)";
+}
+let doctors = [
+  "Dr. Sharma - Cardiology",
+  "Dr. Reddy - Neurology",
+  "Dr. Khan - Orthopedics",
+  "Dr. Mehta - Pediatrics",
+  "Dr. Priya - Gynecology"
+];
+function searchDoctor() {
+  let input = document.getElementById("searchDoctor").value.toLowerCase();
+  let output = "";
+
+  for (let i = 0; i < doctors.length; i++) {
+    if (doctors[i].toLowerCase().includes(input)) {
+      output += "<p>🧑‍⚕️ " + doctors[i] + "</p>";
+    }
+  }
+
+  if (output === "") {
+    output = "<p>No doctor found ❌</p>";
+  }
+
+  document.getElementById("doctorList").innerHTML = output;
+}
+function convertToAMPM(time24) {
+  let [hours, minutes] = time24.split(":");
+
+  hours = parseInt(hours);
+
+  let ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  hours = hours ? hours : 12; // 0 becomes 12
+
+  return hours + ":" + minutes + " " + ampm;
+}
+function convertToAMPM(time) {
+  let [hour, minute] = time.split(":");
+
+  hour = parseInt(hour);
+
+  let period = "AM";
+
+  if (hour >= 12) {
+    period = "PM";
+  }
+
+  if (hour > 12) {
+    hour = hour - 12;
+  }
+
+  if (hour == 0) {
+    hour = 12;
+  }
+
+  return hour + ":" + minute + " " + period;
+}
+
+let followUps = JSON.parse(localStorage.getItem("followUps")) || [];
+
+// SAVE
+function saveData() {
+  localStorage.setItem("followUps", JSON.stringify(followUps));
+}
+
+// ADD
+function addFollowUp() {
+  let name = document.getElementById("name").value;
+  let date = document.getElementById("date").value;
+  let notes = document.getElementById("notes").value;
+
+  if (!name || !date) {
+    alert("Please fill required fields");
+    return;
+  }
+
+  let obj = {
+    id: Date.now(),
+    name,
+    date,
+    notes,
+    status: "Pending"
+  };
+
+  followUps.push(obj);
+  saveData();
+  displayFollowUps();
+
+  document.getElementById("name").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("notes").value = "";
+}
+
+// DISPLAY (FIXED)
+function displayFollowUps() {
+  let list = document.getElementById("followupList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  let today = new Date().toISOString().split("T")[0];
+
+  followUps.forEach(f => {
+
+    if (f.date < today && f.status === "Pending") {
+      f.status = "Missed";
+    }
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>👤 ${f.name}</h3>
+      <p>📅 ${f.date}</p>
+      <p>📝 ${f.notes}</p>
+      <p>Status: ${f.status}</p>
+
+      <button onclick="updateStatus(${f.id}, 'Completed')">Complete</button>
+      <button onclick="updateStatus(${f.id}, 'Missed')">Miss</button>
+    `;
+
+    list.appendChild(card);
+  });
+
+  saveData();
+}
+
+// UPDATE STATUS
+function updateStatus(id, status) {
+  followUps = followUps.map(f => {
+    if (f.id === id) {
+      f.status = status;
+    }
+    return f;
+  });
+
+  saveData();
+  displayFollowUps();
+}
+
+// LOAD ON OPEN
+window.onload = function () {
+  displayFollowUps();
+};
+  saveData();
+
+function showAchievements() {
+  let box = document.getElementById("achievementBox");
+
+  if (!box) {
+    console.log("achievementBox not found in HTML");
+    return;
+  }
+
+  box.style.display = "block";
+}
+function closeAchievements() {
+  let box = document.getElementById("achievementBox");
+  if (box) {
+    box.style.display = "none";
+  }
+}
+window.onload = function () {
+  displayFollowUps();
+};
+function openSection(type) {
+  let box = document.getElementById("contentBox");
+  let data = document.getElementById("contentData");
+
+  box.style.display = "block";
+
+  if (type === "achievements") {
+    data.innerHTML = `
+      <h2>🏆 Achievements - RRDCH</h2>
+      <ul>
+        <li>Ranked among top dental colleges in Karnataka</li>
+        <li>5000+ successful dental treatments conducted</li>
+        <li>Advanced dental research recognition</li>
+        <li>International conference participation</li>
+      </ul>
+    `;
+  }
+
+  if (type === "vision") {
+    data.innerHTML = `
+      <h2>🎯 Vision</h2>
+      <p>To become a globally recognized center of excellence in dental education, research, and patient care with advanced clinical training and innovation.</p>
+    `;
+  }
+
+  if (type === "facilities") {
+    data.innerHTML = `
+      <h2>🏥 Facilities</h2>
+      <ul>
+        <li>Modern dental operation theatres</li>
+        <li>Digital X-ray and imaging systems</li>
+        <li>Advanced dental labs</li>
+        <li>24/7 emergency dental care</li>
+      </ul>
+    `;
+  }
+}
+
+function closeSection() {
+  document.getElementById("contentBox").style.display = "none";
 }

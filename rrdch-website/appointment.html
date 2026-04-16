@@ -5,6 +5,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  
 <header>
 
   <div>
@@ -47,13 +48,23 @@
 </form>
   </div>
   <p id="liveTime"></p>
-<input type="text" id="search" placeholder="Search by name..." onkeyup="searchData()">
+<input type="text" id="search" placeholder="Search by doctor name..." onkeyup="searchData()">
 
 <input type="date" id="filterDate" onchange="filterDate()">
   <h3>📋 Appointment List</h3>
   <div id="list"></div>
 </section>
-<input type="time" id="time" required>
+<h3>🔍 Search Doctor</h3>
+
+<input type="text" id="searchDoctor" placeholder="Enter doctor name..." onkeyup="searchDoctor()">
+
+<div id="doctorList"></div>
+<h3>📞 Book Appointment by Call</h3>
+
+<button onclick="showCall()">Call Now</button>
+
+<p id="callBox"></p>
+
 <script src="app.js"></script>
 
 <footer>
