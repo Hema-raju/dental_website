@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+  <div>
+    <h2 data-key="college">Rajarajeswari Dental College & Hospital</h2>
+    <small>Bangalore, India</small>
+  </div>
+
+  <nav>
+    <a href="index.html" data-key="home">Home</a>
+    <a href="about.html" data-key="about">About</a>
+    <a href="followup.html">Follow-Up</a>
+    <a href="admissions.html" data-key="admissions">Admissions</a>
+    <a href="research.html" data-key="research">Research</a>
+    <a href="appointment.html" data-key="appointment">Appointment</a>
+    <a href="contact.html" data-key="contact">Contact</a>
+  </nav>
+
+   <div class="nav-right">
+    <button onclick="toggleDark()" class="dark-btn">🌙</button>
+ <div id="popup" class="popup">Success!</div>
+  <div>
+    <button onclick="toggleLang()" class="lang-btn">🌐 ಕನ್ನಡ</button>
+  </div>
+
+</header>
+
+<section class="hero">
+  <h2 data-key="aboutTitle">About Us</h2>
+  <p data-key="aboutDesc">Leading dental institution</p>
+</section>
+
+<section class="features">
+
+  <!-- ACHIEVEMENTS -->
+  <div class="feature-box" onclick="openSection('achievements')">
+    🏆 Achievements
+    <p>Recognized dental institution</p>
+  </div>
+
+  <!-- VISION -->
+  <div class="feature-box" onclick="openSection('vision')">
+    🎯 Vision
+    <p>Excellence in education</p>
+  </div>
+
+  <!-- FACILITIES -->
+  <div class="feature-box" onclick="openSection('facilities')">
+    🏥 Facilities
+    <p>Modern equipment</p>
+  </div>
+<div id="contentBox" class="content-box" style="display:none;">
+  <span onclick="closeSection()" style="float:right; cursor:pointer;">❌</span>
+  <div id="contentData"></div>
+</div>
+</section>
+<footer>
+  <p data-key="footer"></p>
+</footer>
+<div id="achievementBox" style="display:none; margin-top:20px; padding:15px; background:#f5f5f5; border-radius:10px;">
+<button onclick="showAchievements()">🏆 Achievements</button>
+  <h2>🏆 College Achievements</h2>
+
+  <ul>
+    <li>🥇 Ranked among top dental colleges in Karnataka</li>
+    <li>🦷 Conducted 5000+ successful dental treatments</li>
+    <li>🎓 100% placement support for students</li>
+    <li>🏥 Advanced dental research lab recognition</li>
+    <li>🌍 International dental conferences participation</li>
+  </ul>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Follow-Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Patient Follow-Up System</h1>
+
+  <!-- Form -->
+  <div class="form-container">
+    <input type="text" id="name" placeholder="Patient Name">
+    <input type="date" id="date">
+    <input type="text" id="notes" placeholder="Notes">
+    <button onclick="addFollowUp()">Add Follow-Up</button>
+  </div>
+
+  <!-- List -->
+  <h2>Follow-Ups</h2>
+  <div id="followupList"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
