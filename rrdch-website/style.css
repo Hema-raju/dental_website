@@ -1,0 +1,219 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f7fa;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #0f2027, #2c5364);
+  color: white;
+  padding: 15px 40px;
+}
+
+header h1 {
+  font-size: 20px;
+}
+
+/* NAVBAR */
+nav a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+}
+
+nav a:hover {
+  color: #00e6e6;
+}
+
+/* SMALL LANGUAGE BUTTON */
+.lang-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #00c9a7;
+  color: white;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+  color: white;
+}
+
+.hero h2 {
+  font-size: 32px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: white;
+  color: #333;
+  border-radius: 6px;
+  margin-top: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #00c9a7;
+  color: white;
+}
+
+/* FEATURES */
+.features {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 20px;
+  flex-wrap: wrap;
+}
+
+.feature-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 250px;
+  margin: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.feature-box:hover {
+  transform: translateY(-10px);
+}
+
+/* SECTION */
+section {
+  padding: 40px 20px;
+}
+
+/* FORMS */
+form {
+  max-width: 400px;
+  margin: auto;
+}
+
+form input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background: #2c5364;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* CARD LIST */
+.item {
+  background: white;
+  padding: 15px;
+  margin: 10px auto;
+  max-width: 400px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* TABLE */
+table {
+  width: 80%;
+  margin: auto;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* IFRAME */
+iframe {
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+.login-buttons {
+  margin-top: 20px;
+}
+
+.login-buttons .btn {
+  margin: 5px;
+}
+
+/* SMALL BUTTON STYLE */
+.btn.small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+body.dark {
+  background: #121212;
+  color: #fff;
+}
+
+body.dark header {
+  background: #1e1e1e;
+}
+
+body.dark .feature-box,
+body.dark .card {
+  background: #222;
+  color: #fff;
+}
+
+.dark-btn {
+  margin-left: 10px;
+  padding: 5px 10px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: green;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: none;
+}
+.popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: green;
+  color: white;
+  padding: 10px;
+  display: none;
+}

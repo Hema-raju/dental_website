@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button onclick="logout()">Logout</button>
+<header>
+
+  <div>
+    <h2 style="margin:0;">Rajarajeswari Dental College & Hospital</h2>
+    <small>Bangalore, India</small>
+  </div>
+
+  <nav>
+    <a href="index.html" data-key="home">Home</a>
+    <a href="about.html" data-key="about">About</a>
+    
+    <a href="admissions.html" data-key="admissions">Admissions</a>
+    <a href="research.html" data-key="research">Research</a>
+    <a href="appointment.html" data-key="appointment">Appointment</a>
+    <a href="contact.html" data-key="contact">Contact</a>
+  </nav>
+
+  <div class="nav-right">
+    <button onclick="toggleDark()" class="dark-btn">🌙</button>
+ <div id="popup" class="popup">Success!</div>
+  <div>
+     <button onclick="toggleLang()" class="lang-btn">🌐 ಕನ್ನಡ</button>
+  </div>
+  </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Student Portal</h2>
+  <p>Academic & Department Information</p>
+</section>
+
+<!-- FEATURES (THIS WAS MISSING ❗) -->
+<section class="features">
+
+  <div class="feature-box">
+    📚 <h3>Syllabus</h3>
+    <p>Updated course materials</p>
+  </div>
+
+  <div class="feature-box">
+    ⏰ <h3>Schedule</h3>
+    <p>9 AM – 4 PM classes</p>
+  </div>
+
+  <div class="feature-box">
+    🦷 <h3>Departments</h3>
+    <p>Orthodontics, Surgery</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 RRDCH</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>

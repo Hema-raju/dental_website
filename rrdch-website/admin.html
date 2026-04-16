@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button onclick="logout()">Logout</button>
+<header>
+
+  <div>
+    <h2 style="margin:0;">Rajarajeswari Dental College & Hospital</h2>
+    <small>Bangalore, India</small>
+  </div>
+
+  <nav>
+    <a href="index.html" data-key="home">Home</a>
+    <a href="about.html" data-key="about">About</a>
+    
+    <a href="admissions.html" data-key="admissions">Admissions</a>
+    <a href="research.html" data-key="research">Research</a>
+    <a href="appointment.html" data-key="appointment">Appointment</a>
+    <a href="contact.html" data-key="contact">Contact</a>
+  </nav>
+
+  <div class="nav-right">
+    <button onclick="toggleDark()" class="dark-btn">🌙</button>
+ <div id="popup" class="popup">Success!</div>
+  <div>
+    <button onclick="toggleLang()" class="lang-btn">🌐 ಕನ್ನಡ</button>
+  </div>
+
+</header>
+
+<section class="hero">
+  <h2>Welcome Admin</h2>
+</section>
+<section class="features">
+
+  <div class="feature-box">
+    <h3>Total Appointments</h3>
+    <p id="totalAppointments">0</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>Approved</h3>
+    <p id="approvedCount">0</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>Pending</h3>
+    <p id="pendingCount">0</p>
+  </div>
+
+</section>
+<section>
+  <h3>All Appointments</h3>
+  <div id="list"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
